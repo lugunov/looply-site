@@ -387,8 +387,7 @@ h3 {
   font-weight: 600;
 }
 
-.privacy-panel,
-.final-cta-inner {
+.privacy-panel {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -417,25 +416,6 @@ h3 {
 .text-link:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-
-.final-cta {
-  padding: 34px 0 92px;
-}
-
-.final-cta-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: clamp(30px, 5vw, 54px);
-  background:
-    radial-gradient(circle at top right, rgba(153, 240, 208, 0.42), transparent 26rem),
-    #ffffff;
-}
-
-.final-cta h2 {
-  margin: 0;
 }
 
 .site-footer {
@@ -542,6 +522,99 @@ h3 {
   margin-bottom: 0;
 }
 
+.docs-guide {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: clamp(26px, 5vw, 46px);
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 22px 60px rgba(11, 92, 73, 0.07);
+}
+
+.docs-guide-intro {
+  max-width: 680px;
+  margin-bottom: 28px;
+}
+
+.docs-guide h2 {
+  margin-bottom: 12px;
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+}
+
+.docs-guide-intro p,
+.docs-step p,
+.docs-note p,
+.docs-support {
+  color: var(--muted);
+}
+
+.docs-guide-intro p {
+  margin-bottom: 0;
+  font-size: 1.06rem;
+}
+
+.docs-step-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-step {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 16px;
+  padding: 22px 0;
+  border-top: 1px solid var(--border);
+}
+
+.docs-step:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.docs-step-number {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  color: var(--primary-strong);
+  font-size: 0.92rem;
+  font-weight: 820;
+}
+
+.docs-step h3,
+.docs-note h3 {
+  margin-bottom: 7px;
+  font-size: 1.18rem;
+}
+
+.docs-step p,
+.docs-note p,
+.docs-support {
+  margin-bottom: 0;
+}
+
+.docs-note {
+  margin-top: 10px;
+  padding: 22px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
+}
+
+.docs-support {
+  margin-top: 28px;
+}
+
+.docs-support a {
+  color: var(--primary-strong);
+  font-weight: 760;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 @media (max-width: 860px) {
   .hero {
     padding-top: 50px;
@@ -563,7 +636,6 @@ h3 {
 
   .privacy-panel,
   .release-card,
-  .final-cta-inner,
   .footer-inner {
     align-items: flex-start;
     flex-direction: column;
@@ -623,7 +695,8 @@ h3 {
   }
 
   .policy-copy,
-  .faq {
+  .faq,
+  .docs-guide {
     border-radius: 24px;
   }
 }
