@@ -55,7 +55,7 @@
               <img
                 class="phone-screenshot"
                 src="assets/looply-home-screenshot.png"
-                alt="Looply home screen showing a reminder to descale a coffee machine in 30 days"
+                alt="Looply home screen showing pet care reminders"
                 width="1242"
                 height="2688"
               >
@@ -108,6 +108,82 @@
         </div>
       </section>
 
+      <section class="section section-soft showcase" aria-labelledby="showcase-title">
+        <div class="container">
+          <div class="section-heading">
+            <h2 id="showcase-title">One rhythm, many routines</h2>
+            <p>From pet care to client follow-ups and fleet maintenance, Looply keeps the next action visible.</p>
+          </div>
+
+          <div class="showcase-carousel" data-carousel>
+            <div class="showcase-viewport" data-carousel-viewport tabindex="0" aria-label="Looply screenshots">
+              <div class="showcase-track">
+                <figure class="showcase-slide" data-carousel-slide aria-label="1 of 5: Pet care">
+                  <div class="showcase-phone">
+                    <img src="assets/showcase/pet-care.png" alt="Looply home screen with pet care reminders" width="1242" height="2688">
+                  </div>
+                  <figcaption>
+                    <p class="showcase-kicker">Pet care</p>
+                    <h3>Care routines, remembered</h3>
+                    <p>Keep grooming, treatments, and check-ups in a calm, predictable rhythm.</p>
+                  </figcaption>
+                </figure>
+
+                <figure class="showcase-slide" data-carousel-slide aria-label="2 of 5: Client follow-ups">
+                  <div class="showcase-phone">
+                    <img src="assets/showcase/client-home.png" alt="Looply home screen with client follow-up reminders" width="1284" height="2778">
+                  </div>
+                  <figcaption>
+                    <p class="showcase-kicker">Client follow-ups</p>
+                    <h3>Keep relationships moving</h3>
+                    <p>Bring timely follow-ups into view without building a complex CRM workflow.</p>
+                  </figcaption>
+                </figure>
+
+                <figure class="showcase-slide" data-carousel-slide aria-label="3 of 5: Client event history">
+                  <div class="showcase-phone">
+                    <img src="assets/showcase/client-events.png" alt="Looply events screen with a client follow-up history" width="1284" height="2778">
+                  </div>
+                  <figcaption>
+                    <p class="showcase-kicker">Event history</p>
+                    <h3>See the pattern clearly</h3>
+                    <p>Each repeat gives Looply more context for the next helpful reminder.</p>
+                  </figcaption>
+                </figure>
+
+                <figure class="showcase-slide" data-carousel-slide aria-label="4 of 5: Fleet maintenance">
+                  <div class="showcase-phone">
+                    <img src="assets/showcase/fleet-home.png" alt="Looply home screen with fleet maintenance reminders" width="1284" height="2778">
+                  </div>
+                  <figcaption>
+                    <p class="showcase-kicker">Fleet maintenance</p>
+                    <h3>Stay ahead of upkeep</h3>
+                    <p>Track vehicle checks and maintenance without relying on a fixed calendar.</p>
+                  </figcaption>
+                </figure>
+
+                <figure class="showcase-slide" data-carousel-slide aria-label="5 of 5: Fleet event history">
+                  <div class="showcase-phone">
+                    <img src="assets/showcase/fleet-events.png" alt="Looply events screen with fleet maintenance history" width="1284" height="2778">
+                  </div>
+                  <figcaption>
+                    <p class="showcase-kicker">Maintenance history</p>
+                    <h3>Know what happened when</h3>
+                    <p>Review the rhythm behind every repeat and let the next date stay visible.</p>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="showcase-controls" aria-label="Screenshot carousel controls">
+              <button class="carousel-button" type="button" data-carousel-previous aria-label="Previous screenshot">&#8592;</button>
+              <div class="carousel-dots" data-carousel-dots aria-label="Choose a screenshot"></div>
+              <button class="carousel-button" type="button" data-carousel-next aria-label="Next screenshot">&#8594;</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="section section-soft" aria-labelledby="useful-for">
         <div class="container split-section">
           <div class="section-heading align-left">
@@ -154,5 +230,60 @@
         </div>
       </div>
     </footer>
+    <script>
+      document.querySelectorAll("[data-carousel]").forEach((carousel) => {
+        const viewport = carousel.querySelector("[data-carousel-viewport]");
+        const slides = Array.from(carousel.querySelectorAll("[data-carousel-slide]"));
+        const dots = carousel.querySelector("[data-carousel-dots]");
+        const previous = carousel.querySelector("[data-carousel-previous]");
+        const next = carousel.querySelector("[data-carousel-next]");
+        let activeIndex = 0;
+
+        const updateControls = () => {
+          slides.forEach((slide, index) => {
+            slide.setAttribute("aria-hidden", String(index !== activeIndex));
+          });
+          dots.querySelectorAll("button").forEach((dot, index) => {
+            dot.setAttribute("aria-current", String(index === activeIndex));
+          });
+        };
+
+        const showSlide = (index) => {
+          activeIndex = (index + slides.length) % slides.length;
+          viewport.scrollTo({ left: viewport.clientWidth * activeIndex, behavior: "smooth" });
+          updateControls();
+        };
+
+        slides.forEach((slide, index) => {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "carousel-dot";
+          dot.setAttribute("aria-label", `Show screenshot ${index + 1}`);
+          dot.addEventListener("click", () => showSlide(index));
+          dots.append(dot);
+        });
+
+        previous.addEventListener("click", () => showSlide(activeIndex - 1));
+        next.addEventListener("click", () => showSlide(activeIndex + 1));
+        viewport.addEventListener("scroll", () => {
+          const index = Math.round(viewport.scrollLeft / viewport.clientWidth);
+          if (index !== activeIndex) {
+            activeIndex = index;
+            updateControls();
+          }
+        }, { passive: true });
+        viewport.addEventListener("keydown", (event) => {
+          if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            showSlide(activeIndex - 1);
+          }
+          if (event.key === "ArrowRight") {
+            event.preventDefault();
+            showSlide(activeIndex + 1);
+          }
+        });
+        updateControls();
+      });
+    </script>
   </body>
 </html>
