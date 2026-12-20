@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSET = re.compile(
-    r'((?:href|src)=")((?:assets/[^"?]+|[\w.-]+\.css))(?:\?v=[\w.-]+)?"'
+    r'((?:(?:href|src)="|content="https://looplynext\.com/))((?:assets/[^"?]+|[\w.-]+\.css))(?:\?v=[\w.-]+)?"'
 )
 
 
