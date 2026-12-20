@@ -248,7 +248,6 @@ h3 {
 .phone {
   position: relative;
   width: min(100%, 342px);
-  aspect-ratio: 1242 / 2688;
   overflow: hidden;
   border: 10px solid #17201d;
   border-radius: 48px;
@@ -268,7 +267,7 @@ h3 {
 .phone-screenshot {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
   border-radius: 37px;
   object-fit: cover;
 }
