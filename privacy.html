@@ -2,6 +2,12 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <script>
+      if (location.hostname === "lugunov.github.io" && location.pathname.startsWith("/looply-site/")) {
+        const path = location.pathname.slice("/looply-site".length);
+        location.replace("https://looplynext.com" + path + location.search + location.hash);
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
